@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.0 (unreleased)
+## v0.3.0 (2026-11-28)
 
 - **Open WebUI v0.13.4** instead of v0.12.5. v0.13.0 and v0.13.1 carry
   security fixes. It changes the database (6 migrations), so **make a
