@@ -8,8 +8,9 @@
 # replaces FROM, for example with gemma4:26b on a machine with less RAM.
 # Settings not given here (top_p, top_k, presence_penalty) come from the
 # base model, as in the tests. Keep SYSTEM identical to
-# tests/hu/prompts/hu-v3.txt and to the system prompt in
-# open-webui/defaults.env; tests/check_prompts.py checks it.
+# tests/hu/prompts/hu-v3.txt; tests/check_prompts.py checks it.
+# scripts/setup-webui.sh copies it into Open WebUI's settings for this
+# model and for the models in CHAT_MODELS.
 #
 # Thinking can't be switched off in a Modelfile: Open WebUI sends
 # think=false instead (DEFAULT_MODEL_PARAMS in open-webui/defaults.env).

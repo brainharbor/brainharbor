@@ -45,11 +45,24 @@ cp .env.example .env
 
 scripts/preflight.sh            # checks the host; add --gpu-test for a GPU smoke test
 docker compose up -d
-scripts/pull-models.sh          # downloads the models, builds brainharbor-hu
 ```
 
-Open `https://<DOMAIN>` and create the first account; it becomes the administrator.
-Later sign-ups wait for the administrator's approval.
+Open `https://<DOMAIN>` and create the first account; it becomes the
+administrator. Then:
+
+```sh
+scripts/pull-models.sh          # downloads the models, builds brainharbor-hu,
+                                # then runs scripts/setup-webui.sh
+```
+
+`scripts/setup-webui.sh` gives each chat model the Hungarian system prompt
+in Open WebUI and lets every user see it. Without it, only the
+administrator sees the models.
+
+After the first account, Open WebUI turns sign-ups off. Add colleagues
+under Admin Panel > Users, or turn on Admin Panel > Settings >
+Authentication > New Sign Ups; new sign-ups then wait for the administrator's
+approval.
 
 With `CADDY_TLS=internal`, browsers will warn until they trust Caddy's local
 root certificate. Export it with:
@@ -76,9 +89,11 @@ and offers.
 
 - `ollama/brainharbor-hu.Modelfile` holds the model, the system prompt and
   the temperature. `scripts/pull-models.sh` builds it.
-- `open-webui/defaults.env` makes it the default model, turns thinking off
-  and sets the same system prompt in Open WebUI. It also switches Open
-  WebUI to legacy function calling: in its default (native) mode, the
+- `open-webui/defaults.env` makes it the default model and turns thinking
+  off. `scripts/setup-webui.sh` sets the same system prompt for each chat
+  model in Open WebUI, so it also applies when Open WebUI adds a system
+  message of its own (a personal system prompt, a project folder, tools).
+  `defaults.env` also switches Open WebUI to legacy function calling: in its default (native) mode, the
   descriptions of Open WebUI's built-in tools add about 6000 tokens to
   every message, and the answer starts seconds later.
 - Document search (RAG): `compose.yaml` shows the model which file each
@@ -88,6 +103,9 @@ and offers.
   correct answers of 54 instead of 50, and answers came 40% faster. The
   model sees the file names, so name documents after what is in them:
   `belfoldi-kikuldetes.pdf`, not `scan_0012.pdf`.
+- A file attached to a chat goes to the model in full if it is shorter
+  than 20 000 characters (`RAG_FULL_TEXT_CHAR_THRESHOLD`); longer files
+  are searched.
 
 ## Storage
 

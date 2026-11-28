@@ -47,12 +47,25 @@ cp .env.example .env
 
 scripts/preflight.sh            # ellenőrzi a gépet; a --gpu-test a GPU-t is kipróbálja
 docker compose up -d
-scripts/pull-models.sh          # letölti a modelleket, és elkészíti a brainharbor-hu-t
 ```
 
 Nyisd meg a `https://<DOMAIN>` címet, és hozd létre az első fiókot: ez lesz
-a rendszergazdai fiók. A később regisztrálók a rendszergazda jóváhagyására
-várnak.
+a rendszergazdai fiók. Utána:
+
+```sh
+scripts/pull-models.sh          # letölti a modelleket, elkészíti a brainharbor-hu-t,
+                                # végül lefuttatja a scripts/setup-webui.sh-t
+```
+
+A `scripts/setup-webui.sh` az Open WebUI-ban minden csevegőmodellnek
+beállítja a magyar rendszerpromptot, és minden felhasználónak láthatóvá
+teszi. Enélkül a modelleket csak a rendszergazda látja.
+
+Az első fiók után az Open WebUI kikapcsolja a regisztrációt. A
+munkatársakat az Adminisztrációs felület > Felhasználók alatt veheted fel,
+vagy bekapcsolhatod a regisztrációt az Adminisztrációs felület >
+Beállítások > Hitelesítés > Új regisztrációk alatt. Az új regisztrálók
+ilyenkor a rendszergazda jóváhagyására várnak.
 
 `CADDY_TLS=internal` esetén a böngészők addig figyelmeztetnek, amíg nem
 bíznak meg a Caddy helyi gyökértanúsítványában. Így mentheted ki:
@@ -83,9 +96,12 @@ dátumokat és az ajánlatokat.
 - Az `ollama/brainharbor-hu.Modelfile` tartalmazza a modellt, a
   rendszerpromptot és a hőmérsékletet. A `scripts/pull-models.sh` építi
   meg belőle a modellt.
-- Az `open-webui/defaults.env` ezt teszi alapértelmezett modellé,
-  kikapcsolja a gondolkodást, és ugyanezt a rendszerpromptot állítja be az
-  Open WebUI-ban. Az Open WebUI-t emellett a régi (legacy)
+- Az `open-webui/defaults.env` ezt teszi alapértelmezett modellé, és
+  kikapcsolja a gondolkodást. A `scripts/setup-webui.sh` ugyanezt a
+  rendszerpromptot állítja be minden csevegőmodellnél az Open WebUI-ban,
+  így akkor is érvényes, ha az Open WebUI saját rendszerüzenetet tesz a
+  kérés elé (személyes rendszerprompt, projektmappa, eszközök). A
+  `defaults.env` az Open WebUI-t emellett a régi (legacy)
   függvényhívási módra kapcsolja: az alapértelmezett (natív) módban az
   Open WebUI beépített eszközeinek leírása kb. 6000 tokennel növeli minden
   üzenet hosszát, és a válasz másodpercekkel később indul.
@@ -97,6 +113,9 @@ dátumokat és az ajánlatokat.
   lett helyes 50 helyett, és a válaszok 40%-kal gyorsabban jöttek. A modell
   látja a fájlneveket, ezért a fájl neve mondja meg, mi van benne:
   `belfoldi-kikuldetes.pdf`, ne `scan_0012.pdf`.
+- A beszélgetéshez csatolt fájl 20 000 karakter alatt teljes egészében a
+  modellhez kerül (`RAG_FULL_TEXT_CHAR_THRESHOLD`), a hosszabb fájlokban
+  keres az Open WebUI.
 
 ## Tárolás
 

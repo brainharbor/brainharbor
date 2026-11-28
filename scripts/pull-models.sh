@@ -4,7 +4,8 @@
 # brAInharbor models described in ollama/*.Modelfile. Safe to re-run;
 # models already present are only checked for updates, and the brAInharbor
 # models are rebuilt from their current Modelfiles. HU_BASE_MODEL in .env, if
-# set, replaces the FROM line of brainharbor-hu.
+# set, replaces the FROM line of brainharbor-hu. At the end it runs
+# scripts/setup-webui.sh.
 
 set -euo pipefail
 
@@ -40,3 +41,10 @@ done
 
 printf '\n%sInstalled models:%s\n' "$C_BOLD" "$C_RESET"
 compose exec -T ollama ollama list
+
+# Open WebUI shows the models to other users and sends them the system
+# prompt only once they have an entry there. That needs the administrator
+# account, which may not exist yet on a new install.
+printf '\n'
+"$BH_ROOT/scripts/setup-webui.sh" ||
+  warn "Open WebUI is not set up yet. Run scripts/setup-webui.sh once the administrator account exists."

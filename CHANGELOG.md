@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.3.0 (unreleased)
+
+- **Open WebUI v0.13.4** instead of v0.12.5. v0.13.0 and v0.13.1 carry
+  security fixes. It changes the database (6 migrations), so **make a
+  backup first** (`sudo scripts/backup.sh`); going back to v0.12.5 needs
+  that backup, setting the version back is not enough. Existing installs
+  update with `docker compose pull open-webui caddy` and
+  `docker compose up -d`.
+  - Document search keeps the settings we tested: new installs get
+    `RAG_TOP_K=3` and `CHUNK_SIZE=1000` from `open-webui/defaults.env`
+    (Open WebUI v0.13's own defaults are 10 and 1024, untested with
+    Hungarian documents).
+  - A file attached to a chat now goes to the model in full if it is short
+    enough. Open WebUI's limit is 50 000 characters, too much for the 16k
+    context in Hungarian; `defaults.env` sets 20 000. This also applies to
+    upgraded installs.
+  - Chat Controls moved to the model menu next to the message box.
+- **Caddy 2.11.9** instead of 2.11.7: security fixes, among them one in
+  `reverse_proxy` (CVE-2026-55458). The Caddyfile is unchanged.
+- **The Hungarian system prompt now reaches Open WebUI's chats.** Open
+  WebUI ignored the `system` of `DEFAULT_MODEL_PARAMS`, so `brainharbor-hu`
+  only had the Modelfile's prompt, which Ollama drops as soon as Open WebUI
+  adds a system message of its own (a personal system prompt, a project
+  folder, tools), and the other models had none. The new
+  `scripts/setup-webui.sh` sets the prompt in each chat model's own
+  settings in Open WebUI.
+  - It also makes the models visible to every user. Before, a model was
+    shown only to administrators until one opened its settings and shared
+    it.
+  - `scripts/pull-models.sh` runs it at the end. On an existing install,
+    run `scripts/setup-webui.sh` once. Models that already have settings
+    in Open WebUI keep them; only a missing system prompt is added, and a
+    model only administrators could use is shared with every user.
+- **README:** create the administrator account before
+  `scripts/pull-models.sh`. Open WebUI turns sign-ups off after the first
+  account: add colleagues under Admin Panel > Users, or turn sign-ups on
+  under Admin Panel > Settings > Authentication.
+
 ## v0.2.0 (2026-10-30)
 
 - **Open WebUI v0.12.5** instead of v0.12.4: security fixes. Existing
