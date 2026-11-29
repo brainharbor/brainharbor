@@ -127,6 +127,13 @@ a new machine: [docs/backup.md](docs/backup.md).
 
 ## Good to know
 
+- Since Open WebUI v0.13.4, users can connect their own computer to Open
+  WebUI with the Tether app. Whatever runs on that computer or is reachable
+  from it (Ollama, LM Studio, any OpenAI-compatible service, a cloud one
+  too) shows up among their models. Chats with those models are sent to
+  that computer, and can go on from there anywhere. Open WebUI has no
+  switch for it, so Caddy refuses Tether's connection (`TETHER=off` in
+  `.env`). To allow it, set `TETHER=on` and run `docker compose up -d`.
 - Open WebUI stores most settings in its own database after the first start.
   Changing the related `.env` values or `open-webui/defaults.env` later has
   no effect; change them in the admin panel instead.

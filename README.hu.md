@@ -139,6 +139,15 @@ ZFS-pillanatképek és költözés új gépre: [docs/backup.md](docs/backup.md)
 
 ## Jó tudni
 
+- Az Open WebUI v0.13.4 óta a felhasználók a saját gépüket is
+  bekapcsolhatják az Open WebUI-ba a Tether alkalmazással. Ami azon a gépen
+  fut vagy onnan elérhető (Ollama, LM Studio, bármilyen OpenAI-kompatibilis
+  szolgáltatás, akár felhőben is), az megjelenik a modelljeik között, és az
+  ezekkel folytatott beszélgetés oda megy, onnan pedig bárhová
+  továbbmehet. Az Open WebUI-ban nincs kapcsoló hozzá, ezért a Caddy
+  elutasítja a Tether kapcsolódását (`TETHER=off` a `.env`-ben). Ha
+  engedni szeretnéd, a `.env`-ben legyen `TETHER=on`, majd futtasd le a
+  `docker compose up -d` parancsot.
 - Az első indulás után az Open WebUI a legtöbb beállítást a saját
   adatbázisában tárolja. Ha később módosítod a kapcsolódó `.env`-értékeket
   vagy az `open-webui/defaults.env` fájlt, annak nincs hatása; ilyenkor az

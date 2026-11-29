@@ -108,6 +108,15 @@ else
     fail "CADDY_TLS must be 'internal' or an email address (found '${tls}')"
   fi
 
+  tether="$(env_get TETHER off)"
+  if [[ $tether == off ]]; then
+    pass "TETHER=off (Caddy refuses Open WebUI's Tether: users can't connect their own computers)"
+  elif [[ $tether == on ]]; then
+    warn "TETHER=on: users can connect their own computers (Open WebUI's Tether), and chats with the models there leave this server"
+  else
+    warn "TETHER should be 'off' or 'on' (found '${tether}'); anything but 'on' keeps Tether refused"
+  fi
+
   if ((docker_ok)); then
     if compose_err="$(compose config --quiet 2>&1)"; then
       pass "docker compose config is valid"

@@ -1,5 +1,6 @@
 # Checks that need no GPU and no models: script lint, compose files, the
-# Hungarian system prompt being the same in every file, Python syntax.
+# Caddyfile, the Hungarian system prompt being the same in every file,
+# Python syntax.
 name: CI
 
 on:
@@ -22,6 +23,13 @@ jobs:
           COMPOSE_FILE=compose.yaml docker compose config --quiet
           COMPOSE_FILE=compose.yaml:compose.gpu.yaml:compose.ollama-api.yaml docker compose config --quiet
           docker compose -f tests/hu/rag/compose.rag-test.yaml config --quiet
+
+      - name: Caddyfile
+        run: |
+          caddy_version="$(grep -E '^CADDY_VERSION=' .env.example | cut -d= -f2)"
+          docker run --rm -e DOMAIN=ai.home.arpa -e CADDY_TLS=internal -e TETHER=off \
+            -v "$PWD/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" "caddy:$caddy_version" \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
       - name: Hungarian system prompt in sync
         run: python3 tests/check_prompts.py

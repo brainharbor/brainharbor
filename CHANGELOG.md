@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.1 (unreleased)
+
+- **Caddy refuses Open WebUI's Tether.** Since Open WebUI v0.13.4
+  (brAInharbor v0.3.0), users can connect their own computer with the
+  Tether app, and whatever runs on it or is reachable from it, cloud AI
+  services too, shows up among their models. A chat with such a model
+  leaves this server. Open WebUI has no switch for it, so `caddy/Caddyfile`
+  now answers Tether's connection (`/api/v1/tether/`) with 403. The web
+  interface doesn't use that address, so nothing else changes.
+  - Existing installs get it with `docker compose up -d` after updating;
+    it recreates Caddy.
+  - To allow Tether, set `TETHER=on` in `.env`, then run
+    `docker compose up -d`.
+- `scripts/preflight.sh` shows the `TETHER` setting.
+- CI checks the Caddyfile with `caddy validate`.
+
 ## v0.3.0 (2026-11-28)
 
 - **Open WebUI v0.13.4** instead of v0.12.5. v0.13.0 and v0.13.1 carry

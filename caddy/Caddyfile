@@ -1,4 +1,4 @@
-# DOMAIN and CADDY_TLS come from .env via compose.yaml.
+# DOMAIN, CADDY_TLS and TETHER come from .env via compose.yaml.
 # CADDY_TLS=internal  -> certificate from Caddy's local CA (LAN, no public DNS needed)
 # CADDY_TLS=you@x.com -> public certificate from Let's Encrypt (needs public DNS + port 80/443)
 
@@ -12,6 +12,16 @@
 		Referrer-Policy no-referrer
 		-Server
 	}
+
+	# Tether (Open WebUI v0.13.4 and later): a user's own computer connects
+	# here and offers the models and tools it runs or reaches, cloud services
+	# too, so chats could leave this server through it. Open WebUI has no
+	# switch for it, so Caddy refuses it unless TETHER=on in .env.
+	@tether {
+		path /api/v1/tether /api/v1/tether/*
+		expression {env.TETHER} != "on"
+	}
+	respond @tether "Tether is switched off on this server." 403
 
 	reverse_proxy open-webui:8080
 }
