@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.1 (unreleased)
+## v0.3.1 (2026-11-29)
 
 - **Caddy refuses Open WebUI's Tether.** Since Open WebUI v0.13.4
   (brAInharbor v0.3.0), users can connect their own computer with the
