@@ -19,7 +19,9 @@ engine.
   contain. 12 have no answer in the documents. 22 are holdout: reports
   leave them out until the settings are chosen.
 - `configs.toml`: the settings tried; `[base]` is what brAInharbor shipped
-  before these tests, `P8-filename-no-query-gen` is what it ships now
+  before these tests, `P8-filename-no-query-gen` is what it ships now.
+  Installs made with Open WebUI v0.13.5 or later have its new template,
+  `P9-template-v0.13.5`.
 - `templates/`: Hungarian RAG prompt templates
 - `compose.rag-test.yaml`: a separate Open WebUI for the test
 - `rag.py`: the runner (Python 3.11+, standard library only)

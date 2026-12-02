@@ -51,9 +51,10 @@ HIT_AT = (3, 5, 8, 10)
 MIN_FREE_GB = 2.0        # stop before a step if less memory than this is left
 # An answer that says the documents do not cover the question.
 REFUSAL_RE = re.compile(
-    r"nem tartalmaz|nem szerepel|nincs (benne|információ|adat|szó|említés)|nem található|nem derül ki"
+    r"nem tartalmaz|nem szerepel|nincs (benne|információ|adat|szó|említés|megadva)|nem található|nem derül ki"
     r"|nem említ|nem találo?k|nem találtam|nem áll rendelkezés|nem ad (választ|tájékoztatást)"
-    r"|nem tér ki|nem részletez|nem rendelkezik (róla|erről)|nem határoz(za)? meg", re.I)
+    r"|nem tér ki|nem részletez|nem rendelkezik (róla|erről)|nem határoz(za)? meg|nem közli"
+    r"|nem lehet pontos választ adni", re.I)
 CITATION_RE = re.compile(r"\[\d+\]")
 SETTING_KEYS = {
     "embedding_engine", "embedding_model", "chunk_size", "chunk_overlap", "chunk_min_size_target",

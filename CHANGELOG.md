@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.3.2 (unreleased)
+
+- **Open WebUI v0.13.5** instead of v0.13.4: security fixes. Open WebUI
+  will publish the details once they have CVE numbers, and asks everyone
+  to update promptly.
+  - It changes the database (4 migrations): chat messages are now kept
+    only in a table of their own, and the first start converts every
+    chat. So **make a backup first** (`sudo scripts/backup.sh`). v0.13.4
+    doesn't start on the converted database, so going back needs that
+    backup: `sudo scripts/restore.sh` with `OPEN_WEBUI_VERSION=v0.13.4` in
+    the restored `.env`.
+  - Existing installs update with `docker compose pull open-webui` and
+    `docker compose up -d`. If `.env` sets `OPEN_WEBUI_VERSION`, change it
+    to `v0.13.5` first.
+  - **New installs get Open WebUI's new document search prompt** (RAG
+    template). It asks the model to cite a source after each claim, and to
+    say when the documents don't hold the answer. In `tests/hu/rag` (70
+    questions, 3 runs each) it did as well as the old one: 172 and 173
+    correct answers of 174, every unanswerable question declined, and the
+    median answer came in 2.7 s instead of 3.2 s, with a prompt about 170
+    tokens shorter. Upgraded installs keep the template they have. To
+    switch, empty the RAG template field under Admin Panel > Settings >
+    Documents and save: an empty field means Open WebUI's current default.
+  - Tether's new features (tools on the user's own computer) use the same
+    connection, so the Caddy block from v0.3.1 covers them too.
+  - Terminals are now called Machines in the admin panel. Only
+    administrators can add one.
+- `tests/hu/rag`: run 4 compares the two templates on Open WebUI v0.13.5
+  (`P8-template-v0.13.4`, `P9-template-v0.13.5`). The grader also counts
+  "nincs megadva", "nem közli" and "nem lehet pontos választ adni" as
+  declining.
+
 ## v0.3.1 (2026-11-29)
 
 - **Caddy refuses Open WebUI's Tether.** Since Open WebUI v0.13.4

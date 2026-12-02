@@ -132,3 +132,22 @@ name = "P7-filename"
 [[answers]]
 name = "P8-filename-no-query-gen"
 query_generation = false
+
+# Run 4 (2026-12, Open WebUI v0.13.5). v0.13.5 comes with a new default
+# template that asks for a source number after each claim. New installs get
+# it; upgraded ones keep the template they had. Both run with the P8
+# settings (start the test Open WebUI with RAG_SOURCE_METADATA_KEYS=source).
+# The templates are given as files, so "default" in [base] doesn't decide
+# which one runs: that is whatever the version that ran `rag.py setup` had.
+# Result (2026-12-02, 3 runs, holdout included): 173 and 172 correct of 174
+# after reading the answers, every no-answer question declined by both,
+# median 3.2 s and 2.7 s.
+[[answers]]
+name = "P8-template-v0.13.4"
+query_generation = false
+template = "openwebui-v0.13.4.txt"
+
+[[answers]]
+name = "P9-template-v0.13.5"
+query_generation = false
+template = "openwebui-v0.13.5.txt"

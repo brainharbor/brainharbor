@@ -12,7 +12,7 @@ read access for every user. An existing entry keeps its settings; it only
 gets the system prompt when it has none, and read access for every user
 when nobody but the administrators can use it (an entry that was saved in
 the admin panel without sharing). Access given to users or groups is left
-as it is. Checked with Open WebUI v0.13.4.
+as it is. Checked with Open WebUI v0.13.4 and v0.13.5.
 
 Prints one or two lines per model (created, updated, ok, kept, shared). Exit codes: 0 done,
 3 no administrator account yet.
