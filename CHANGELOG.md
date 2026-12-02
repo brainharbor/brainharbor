@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.2 (unreleased)
+## v0.3.2 (2026-12-03)
 
 - **Open WebUI v0.13.5** instead of v0.13.4: security fixes. Open WebUI
   will publish the details once they have CVE numbers, and asks everyone
